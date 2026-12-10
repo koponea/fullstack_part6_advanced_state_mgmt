@@ -1,10 +1,15 @@
+import { useRatingControls } from '../store'
+
+
 const Buttons = () => {
+  const {rateGood, rateNeutral, rateBad} = useRatingControls()
+
   return (
     <div>
       <h2>give feedback</h2>
-      <button>good</button>
-      <button>neutral</button>
-      <button>bad</button>
+      <button onClick={rateGood}>good</button>
+      <button onClick={rateNeutral}>neutral</button>
+      <button onClick={rateBad}>bad</button>
     </div>
   )
 }

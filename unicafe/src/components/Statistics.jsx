@@ -9,8 +9,6 @@ const Statistics = () => {
   return (
     <div>
       <h2>statistics</h2>
-      {(all != 0)
-        ?
         <table>
           <tbody>
             <StatisticLine text='good' value={good} />
@@ -21,8 +19,6 @@ const Statistics = () => {
             <StatisticLine text='positive' value={positive} />
           </tbody>
         </table>
-        : <h3>No feedback given</h3>
-      }
     </div>
   )
 }

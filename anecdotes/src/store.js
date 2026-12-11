@@ -13,9 +13,10 @@ const useAnecdoteStore = create((set) => ({
   actions: {
     vote: id => set(state => {
       console.log('vote', id)
-      return ({
-        anecdotes: state.anecdotes.map(
+      const voted = state.anecdotes.map(
           a => a.id === id ? { ...a, votes: a.votes + 1 } : a)
+      return ({
+        anecdotes: voted.toSorted((a, b) => b.votes - a.votes) // desc
       })
     }),
     add: content => set(state => ({

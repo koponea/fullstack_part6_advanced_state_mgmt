@@ -5,7 +5,7 @@ const AnecdoteList = () => {
     const anecdotes = useAnecdotes()
 
     return (anecdotes.map((anecdote) => (
-        <Anecdote key={anecdote.id} anecdote={anecdote}/>
+        <Anecdote key={anecdote.id} anecdote={anecdote} />
     )))
 }
 

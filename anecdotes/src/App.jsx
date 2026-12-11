@@ -2,7 +2,15 @@ import { useAnecdoteActions, useAnecdotes } from "./store"
 
 const App = () => {
   const anecdotes = useAnecdotes()
-  const { vote } = useAnecdoteActions()
+  const { vote, add } = useAnecdoteActions()
+
+  const addAnecdote = event => {
+    event.preventDefault()
+    // can, since the input has a name='content'
+    const content = event.target.content.value
+    add(content)
+    event.target.reset() // clr form
+  }
 
   return (
     <div>
@@ -17,11 +25,11 @@ const App = () => {
         </div>
       ))}
       <h2>create new</h2>
-      <form>
+      <form onSubmit={addAnecdote}>
         <div>
-          <input data-testid="new" />
+          <input name="content" data-testid="new" />
         </div>
-        <button>create</button>
+        <button type="submit">create</button>
       </form>
     </div>
   )

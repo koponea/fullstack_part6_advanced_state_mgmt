@@ -4,12 +4,12 @@ const AnecdoteForm = () => {
 
     const { add } = useAnecdoteActions()
 
-    const addAnecdote = event => {
-        event.preventDefault()
+    const addAnecdote = async (e) => {
+        e.preventDefault()
         // can, since the input has a name='content'
-        const content = event.target.content.value
-        add(content)
-        event.target.reset // clr form
+        const content = e.target.content.value
+        await add(content)
+        e.target.reset // clr form
     }
     return (<>
         <h2>create new</h2>

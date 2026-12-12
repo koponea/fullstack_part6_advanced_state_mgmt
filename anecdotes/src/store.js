@@ -38,6 +38,25 @@ const useAnecdoteStore = create((set, get) => ({
   },
 }))
 
+const useNotificationStore = create((set, get) => ({
+  notification: null,
+  error: null,
+  timeOutMS: 10000,
+  timeOutMSError: 10000,
+  actions: {
+    setTimeoutValue: millis => set(() => ({ timeOutMS: millis })),
+    setTimeoutValueError: millis => set(() => ({ timeOutMSError: millis })),
+    notifyUser: notification => {
+      set(() => ({ notification }))
+      setTimeout(() => { set(() => ({ notification: null })) }, get().timeOutMS);
+    },
+    notifyUserOfError: error => {
+      set(() => ({ error }))
+      setTimeout(() => { set(() => ({ error: null })) }, get().timeOutMSError);
+    },
+  }
+}))
+
 export const useAnecdotes = () => useAnecdoteStore(useShallow(({ anecdotes, filter }) => {
   console.log('filter', filter) // debug: instant for each letter - changehandler
   const filtered = isEmpty(filter)
@@ -46,3 +65,7 @@ export const useAnecdotes = () => useAnecdoteStore(useShallow(({ anecdotes, filt
   return filtered
 }))
 export const useAnecdoteActions = () => useAnecdoteStore((state) => state.actions)
+
+export const useError = () => useNotificationStore((state) => state.error)
+export const useNotification = () => useNotificationStore((state) => state.notification)
+export const useNotificationActions = () => useNotificationStore((state) => state.actions)

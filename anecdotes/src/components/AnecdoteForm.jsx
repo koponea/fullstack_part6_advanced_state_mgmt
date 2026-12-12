@@ -1,8 +1,9 @@
-import { useAnecdoteActions } from "../store"
+import { useAnecdoteActions, useNotificationActions } from "../store"
 
 const AnecdoteForm = () => {
 
     const { add } = useAnecdoteActions()
+    const { notifyUser } = useNotificationActions()
 
     const addAnecdote = async (e) => {
         e.preventDefault()
@@ -10,6 +11,7 @@ const AnecdoteForm = () => {
         const content = e.target.content.value
         await add(content)
         e.target.reset() // clr form
+        await notifyUser(`You added '${content}'`)
     }
     return (
         <>

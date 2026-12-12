@@ -2,7 +2,7 @@
 import { useAnecdoteActions, useNotificationActions } from "../store"
 
 const Anecdote = ({ anecdote }) => {
-    const { vote } = useAnecdoteActions()
+    const { vote, destroy } = useAnecdoteActions()
     const { notifyUser, setTimeoutValue } = useNotificationActions()
 
     const handleVote = async (id) => {
@@ -18,6 +18,9 @@ const Anecdote = ({ anecdote }) => {
                 <div>
                     has {anecdote.votes}
                     <button onClick={() => handleVote(anecdote.id)}>vote</button>
+                    {anecdote.votes === 0
+                        ? <button onClick={() => destroy(anecdote.id)}>delete</button>
+                        : null}
                 </div>
             </div>
         </>)

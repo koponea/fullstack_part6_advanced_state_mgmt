@@ -1,7 +1,7 @@
 import { isEmpty } from 'lodash'
 import { create } from 'zustand'
 import { useShallow } from "zustand/react/shallow"
-
+import anecdoteService from './services/anecdotes'
 
 const getId = () => (100000 * Math.random()).toFixed(0)
 
@@ -26,7 +26,11 @@ const useAnecdoteStore = create((set) => ({
     add: content => set(state => ({
       anecdotes: [...state.anecdotes, asObject(content)]
     })),
-    setFilter: value => set(() => ({ filter: value }))
+    setFilter: value => set(() => ({ filter: value })),
+    initialize: async () => {
+      const anecdotes = await anecdoteService.getAll()
+      set(() => ({ anecdotes }))
+    }
   },
 }))
 

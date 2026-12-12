@@ -7,7 +7,7 @@ const Filter = () => {
         event.preventDefault()
         // the value of the input field is in event.target.value
         setFilter(event.target.value)
-        event.target.reset() // clr form
+        event.target.reset // clr form
     }
     const style = {
         marginBottom: 10

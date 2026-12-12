@@ -8,7 +8,7 @@ const Anecdote = ({ anecdote }) => {
     const handleVote = async (id) => {
         await vote(id)
         await setTimeoutValue(5000)
-        await notifyUser(`You voted '${anecdote.content}'`)
+        await notifyUser(`you voted '${anecdote.content}'`)
     }
 
     return (

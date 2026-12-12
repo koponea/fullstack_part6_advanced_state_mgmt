@@ -8,17 +8,17 @@ const AnecdoteForm = () => {
     const addAnecdote = async (e) => {
         e.preventDefault()
         // can, since the input has a name='content'
-        const content = e.target.content.value
+        const content = e.target.anecdote.value
         await add(content)
         e.target.reset() // clr form
-        await notifyUser(`You added '${content}'`)
+        await notifyUser(`you added '${content}'`)
     }
     return (
         <>
             <h2>create new</h2>
             <form onSubmit={addAnecdote}>
                 <div>
-                    <input name="content" data-testid="new" />
+                    <input name="anecdote" data-testid="new" />
                 </div>
                 <button type="submit">create</button>
             </form>

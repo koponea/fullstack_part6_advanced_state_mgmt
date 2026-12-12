@@ -6,6 +6,12 @@ const buildPostOptions = content => ({
   body: JSON.stringify({ content, votes: 0 }),
 })
 
+const buildPutOptions = anecdoteObj => ({
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(anecdoteObj),
+})
+
 const getAll = async () => {
     const response = await fetch(baseUrl)
 
@@ -30,4 +36,16 @@ const createNew = async (content) => {
     return data
 }
 
-export default { getAll, createNew }
+const update = async (id, anecdote) => {
+    const response = await fetch(`${baseUrl}/${id}`,
+        buildPutOptions(anecdote)
+    )
+
+    if (!response.ok) {
+        throw new Error('Failed to update anecdote')
+    }
+
+    return await response.json() // the updated obj
+}
+
+export default { createNew, getAll, update }

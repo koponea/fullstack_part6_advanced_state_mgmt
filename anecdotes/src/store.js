@@ -3,18 +3,26 @@ import { create } from 'zustand'
 import { useShallow } from "zustand/react/shallow"
 import anecdoteService from './services/anecdotes'
 
-const useAnecdoteStore = create((set) => ({
+const useAnecdoteStore = create((set, get) => ({
   anecdotes: [],
   filter: null,
   actions: {
-    vote: id => set(state => {
-      console.log('vote', id)
-      const voted = state.anecdotes.map(
-        a => a.id === id ? { ...a, votes: a.votes + 1 } : a)
-      return ({
-        anecdotes: voted.toSorted((a, b) => b.votes - a.votes) // desc
+    vote: async (id) => {
+      const ane = get().anecdotes.find(a => a.id === id)
+      const modified = { ...ane, votes: ane.votes + 1 }
+
+      // it will be a bit exhaustive to set all,
+      // so store will do desc sorting when getting or voting
+      const updated = await anecdoteService.update(id, modified)
+
+      updated && set(state => {
+        console.log('vote', id)
+        const voted = state.anecdotes.map(a => a.id === id ? updated : a)
+        return ({
+          anecdotes: voted.toSorted((a, b) => b.votes - a.votes) // desc
+        })
       })
-    }),
+    },
     add: async (content) => {
       const anecdote = await anecdoteService.createNew(content)
       anecdote && set(state => ({
@@ -24,7 +32,8 @@ const useAnecdoteStore = create((set) => ({
     setFilter: value => set(() => ({ filter: value })),
     initialize: async () => {
       const anecdotes = await anecdoteService.getAll()
-      set(() => ({ anecdotes }))
+      // fe will do desc sorting when fetching
+      set(() => ({ anecdotes: anecdotes.toSorted((a, b) => b.votes - a.votes) }))
     }
   },
 }))

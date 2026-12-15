@@ -62,7 +62,7 @@ const useNotificationStore = create((set, get) => ({
 }))
 
 export const useAnecdotes = () => useAnecdoteStore(useShallow(({ anecdotes, filter }) => {
-  console.log('filter', filter) // debug: instant for each letter - changehandler
+  // debug: instant for each letter - changehandler
   const filtered = isEmpty(filter)
     ? anecdotes
     : anecdotes.filter(a => a.content.includes(filter))
@@ -73,3 +73,5 @@ export const useAnecdoteActions = () => useAnecdoteStore((state) => state.action
 export const useError = () => useNotificationStore((state) => state.error)
 export const useNotification = () => useNotificationStore((state) => state.notification)
 export const useNotificationActions = () => useNotificationStore((state) => state.actions)
+
+export default useAnecdoteStore

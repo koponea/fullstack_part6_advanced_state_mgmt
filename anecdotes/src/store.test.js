@@ -15,6 +15,12 @@ vi.mock('./services/anecdotes', () => ({
 const mockDefaultAnecdotes = [
     { id: 1, votes: 2, content: '1st content' },
 ]
+const mockUnsorted = [
+    { id: 1, votes: 2, content: '1st ane från århus stad' },
+    { id: 2, votes: 5, content: '2nd ane from helsinki city' },
+    { id: 3, votes: 0, content: '3rd ane helsinki citystä' },
+    { id: 4, votes: 1, content: '4th ane frän villinge by' },
+]
 
 beforeEach(() => {
     useAnecdoteStore.setState({ anecdotes: [], filter: null })
@@ -37,12 +43,6 @@ describe('useAnecdoteActions', () => {
     })
 
     it('anecdotes are sorted', async () => {
-        const mockUnsorted = [
-            { id: 1, votes: 2, content: '1st content' },
-            { id: 2, votes: 5, content: '2nd content' },
-            { id: 3, votes: 0, content: '3rd content' },
-            { id: 4, votes: 1, content: '4th content' },
-        ]
         const sorted = [
             // after api getall organized by store
             mockUnsorted[1], mockUnsorted[0], mockUnsorted[3], mockUnsorted[2]
@@ -61,4 +61,26 @@ describe('useAnecdoteActions', () => {
         expect(anecdotesResult.current).toHaveLength(4)
         expect(anecdotesResult.current).toEqual(sorted) // checks order
     })
+
+    it('returns all anecdotes when no fiter set', async () => {
+        // filter directly in store useAnecdotes already
+        useAnecdoteStore.setState({ anecdotes: mockUnsorted })
+        const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+        console.log(anecdotesResult.current)
+
+        expect(anecdotesResult.current).toHaveLength(4)
+        expect(anecdotesResult.current).toEqual(mockUnsorted)
+    })
+
+    it('filters anecdotes', async () => {
+        // filter directly in store useAnecdotes already
+        const filteredByHelsinki = [mockUnsorted[1], mockUnsorted[2]]
+
+        useAnecdoteStore.setState({ anecdotes: mockUnsorted, filter: 'helsinki' })
+        const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+        console.log(anecdotesResult.current)
+
+        expect(anecdotesResult.current).toEqual(filteredByHelsinki)
+    })
+
 })

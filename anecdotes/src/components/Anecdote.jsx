@@ -10,11 +10,12 @@ const Anecdote = ({ anecdote }) => {
         await setTimeoutValue(5000)
         await notifyUser(`you voted '${anecdote.content}'`)
     }
+    const dataTestid = `anecdote-${anecdote.id}`
 
     return (
         <>
             <div key={anecdote.id}>
-                <div>{anecdote.content}</div>
+                <div data-testid={dataTestid}>{anecdote.content}</div>
                 <div>
                     has {anecdote.votes}
                     <button onClick={() => handleVote(anecdote.id)}>vote</button>

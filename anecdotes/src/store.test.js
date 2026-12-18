@@ -7,13 +7,13 @@ vi.mock('./services/anecdotes', () => ({
     default: {
         getAll: vi.fn(),
         // createNew: vi.fn(),
-        // update: vi.fn(),
+        update: vi.fn(),
         // destroy: vi.fn(),
     }
 }))
 
 const mockDefaultAnecdotes = [
-    { id: 1, votes: 2, content: '1st content' },
+    { id: 9, votes: 5, content: 'the only ane content' },
 ]
 const mockUnsorted = [
     { id: 1, votes: 2, content: '1st ane från århus stad' },
@@ -62,7 +62,7 @@ describe('useAnecdoteActions', () => {
         expect(anecdotesResult.current).toEqual(sorted) // checks order
     })
 
-    it('returns all anecdotes when no fiter set', async () => {
+    it('returns all anecdotes when no filter set', async () => {
         // filter directly in store useAnecdotes already
         useAnecdoteStore.setState({ anecdotes: mockUnsorted })
         const { result: anecdotesResult } = renderHook(() => useAnecdotes())
@@ -83,4 +83,21 @@ describe('useAnecdoteActions', () => {
         expect(anecdotesResult.current).toEqual(filteredByHelsinki)
     })
 
+    it('voting increases number of votes for anecdote', async () => {
+        anecdoteService.update.mockResolvedValue(
+            { ...mockDefaultAnecdotes[0], votes: mockDefaultAnecdotes[0].votes + 1 })
+        useAnecdoteStore.setState({ anecdotes: mockDefaultAnecdotes })
+
+        const { result } = renderHook(() => useAnecdoteActions())
+
+        await act(async () => {
+            await result.current.vote(9)
+        })
+
+        const { result: anecdotesResult } = renderHook(() => useAnecdotes())
+        console.log(anecdotesResult)
+
+        expect(anecdotesResult.current[0].votes)
+            .toBe(mockDefaultAnecdotes[0].votes + 1)
+    })
 })

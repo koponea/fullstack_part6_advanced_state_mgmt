@@ -8,7 +8,6 @@ const AnecdoteForm = () => {
     event.preventDefault()
     const content = event.target.anecdote.value // inp f has 'name'
     event.target.reset()
-    console.log('anecdote create clicked')
     addAnecdoteToServer(content)
   }
 

@@ -1,6 +1,6 @@
 
 import { useContext } from "react"
-import NotificationContext from "../NotificationContext"
+import NotificationContext from "./NotificationContext"
 import Notification from "./Notification"
 
 const NotificationPanel = () => {

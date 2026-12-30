@@ -1,5 +1,5 @@
 import { useAnecdotes } from "../hooks/useAnecdotes"
-import NotificationContext from '../NotificationContext'
+import NotificationContext from './NotificationContext'
 import { useContext } from 'react'
 
 const AnecdoteForm = () => {

@@ -1,6 +1,6 @@
 import AnecdoteForm from './components/AnecdoteForm'
 import NotificationPanel from './components/NotificationPanel'
-import NotificationContext from './NotificationContext'
+import NotificationContext from './components/NotificationContext'
 
 import { useAnecdotes } from './hooks/useAnecdotes'
 import { useState } from 'react'

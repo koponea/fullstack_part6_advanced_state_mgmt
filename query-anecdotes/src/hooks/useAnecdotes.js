@@ -16,6 +16,7 @@ export const useAnecdotes = () => {
             console.log('successful add of:', newAnecdote)
             queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
         },
+        onError: () => console.log('onError: failed to create')
     })
 
     const updateAnecdoteMutation = useMutation({
@@ -26,6 +27,7 @@ export const useAnecdotes = () => {
                 a => a.id === anecdote.id ? anecdote : a
             ))
         },
+        onError: () => console.log('onError: failed to vote'),
         refetchOnWindowFocus: false // re-fetch if focus changes e.g. tab
     })
 

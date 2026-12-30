@@ -7,7 +7,7 @@ export const useAnecdotes = () => {
     const { isPending, isError, data, error } = useQuery({
         queryKey: ['anecdotes'],
         queryFn: getAnecdotes,
-        retry: 5
+        retry: 3
     })
 
 

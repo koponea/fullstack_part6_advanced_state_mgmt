@@ -1,10 +1,13 @@
 import { randomUUID } from "node:crypto"
+import { readFile } from 'node:fs/promises'
 import { App } from "@tinyhttp/app"
 import { cors } from "@tinyhttp/cors"
 import { json } from "milliparsec"
 import { Low } from "lowdb"
 import { JSONFile } from "lowdb/node"
 import { createApp } from "json-server/lib/app.js"
+
+const favicon = process.env.FAVICON || "public/favicon.ico"
 
 const dbFile = process.env.DB_FILE || "db.json"
 const db = new Low(new JSONFile(dbFile), { anecdotes: [] })
@@ -32,6 +35,11 @@ app.post("/anecdotes", json(), async (req, res) => {
   await db.write()
 
   res.status(201).json(anecdote)
+})
+
+app.get("/favicon.ico", async (req, res) => {
+  const data = await readFile(favicon)
+  res.status(200).type('png').send(data)
 })
 
 app.use(createApp(db))

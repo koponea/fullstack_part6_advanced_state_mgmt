@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { getAnecdotes, createAnecdote } from '../requests'
+import { getAnecdotes, createAnecdote, updateAnecdote } from '../requests'
 
 export const useAnecdotes = () => {
     const queryClient = useQueryClient()
@@ -14,11 +14,23 @@ export const useAnecdotes = () => {
     const newAnecdoteMutation = useMutation({
         mutationFn: createAnecdote,
         onSuccess: (newAnecdote) => {
-            const anecdotes = queryClient.getQueryData(['anecdotes'])
-            queryClient.setQueryData(['anecdotes'], [...anecdotes, newAnecdote])
+            console.log('successful add of:', newAnecdote)
+            // let's play that the data is not big - invalidate to re-fetch
+            queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
+            //const anecdotes = queryClient.getQueryData(['anecdotes'])
+            //queryClient.setQueryData(['anecdotes'], [...anecdotes, newAnecdote])
         },
-        //refetchOnWindowFocus: false // re-fetch if focus changes e.g. tab
+    })
 
+    const updateAnecdoteMutation = useMutation({
+        mutationFn: updateAnecdote,
+        onSuccess: (anecdote) => {
+            const anecdotes = queryClient.getQueryData(['anecdotes'])
+            queryClient.setQueryData(['anecdotes'], anecdotes.map(
+                a => a.id === anecdote.id ? anecdote : a
+            ))
+        },
+        refetchOnWindowFocus: false // re-fetch if focus changes e.g. tab
     })
 
     return {
@@ -30,6 +42,11 @@ export const useAnecdotes = () => {
             console.log('add ane:', content)
             newAnecdoteMutation.mutate({ content, votes: 0 })
         },
-        vote: (anecdote) => console.log('vote, tbd muta (ane obj):', anecdote)
+        vote: (anecdote) => {
+            console.log('vote, tbd muta (ane obj):', anecdote)
+            updateAnecdoteMutation.mutate(
+                { ...anecdote, votes: anecdote.votes + 1 }
+            )
+        }
     }
 }

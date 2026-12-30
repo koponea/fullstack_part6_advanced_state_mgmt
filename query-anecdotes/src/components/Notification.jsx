@@ -1,14 +1,18 @@
-const Notification = () => {
+const Notification = ({ message, notificationClass = 'error' }) => {
+
   const style = {
+    color: notificationClass === 'error' ? 'red' : 'green',
     border: "solid",
     padding: 10,
     borderWidth: 1,
-    marginBottom: 5,
+    marginBottom: 10,
   }
 
-  if (true) return null
+  if (!message) return null
 
-  return <div data-testid="notification" style={style}></div>
+  return <div style={style} className={notificationClass} data-testid="notification">
+    {message}
+  </div>
 }
 
 export default Notification

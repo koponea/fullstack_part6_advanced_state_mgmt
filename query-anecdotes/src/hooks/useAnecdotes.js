@@ -10,15 +10,11 @@ export const useAnecdotes = () => {
         retry: 3
     })
 
-
     const newAnecdoteMutation = useMutation({
         mutationFn: createAnecdote,
         onSuccess: (newAnecdote) => {
             console.log('successful add of:', newAnecdote)
-            // let's play that the data is not big - invalidate to re-fetch
             queryClient.invalidateQueries({ queryKey: ['anecdotes'] })
-            //const anecdotes = queryClient.getQueryData(['anecdotes'])
-            //queryClient.setQueryData(['anecdotes'], [...anecdotes, newAnecdote])
         },
     })
 
